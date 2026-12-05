@@ -6,7 +6,7 @@
       "command": [
         "sh",
         "-c",
-        "docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token) -e GITHUB_TOOLSETS ghcr.io/github/github-mcp-server stdio"
+        "GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token) exec docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN -e GITHUB_TOOLSETS ghcr.io/github/github-mcp-server:v2.3.0 stdio"
       ],
       "environment": {
         "GITHUB_TOOLSETS": "repos,issues,pull_requests"
